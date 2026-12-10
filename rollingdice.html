@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller</title>
+
+    <style>
+        /* Style the page */
+        body {
+            text-align: center;
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+
+        /* Style the heading */
+        h1 {
+            color: darkblue;
+        }
+
+        /* Style the instructions */
+        p {
+            font-size: 20px;
+            color: #333;
+        }
+
+        /* Style the dice */
+        #dice {
+            font-size: 250px;
+            color: darkblue;
+            background-color: white;
+            border: 3px solid darkblue;
+            border-radius: 20px;
+            width: 280px;
+            margin: 30px auto;
+        }
+
+        /* Change color when hovering */
+        #dice:hover {
+            cursor: pointer;
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Dice Roller</h1>
+    <p>Click on the dice to start or stop!</p>
+
+    <div id="dice" onclick="stopStart()"></div>
+
+    <script>
+        var dices = ['&#9856;', '&#9857;', '&#9858;',
+                     '&#9859;', '&#9860;', '&#9861;'];
+
+        var stopped = true;
+        var dice;
+        var t;
+
+        function change() {
+            var random = Math.floor(Math.random() * 6);
+            dice.innerHTML = dices[random];
+        }
+
+        function stopStart() {
+            if (stopped) {
+                stopped = false;
+                t = setInterval(change, 100);
+            } else {
+                clearInterval(t);
+                stopped = true;
+            }
+        }
+
+        window.onload = function() {
+            dice = document.getElementById("dice");
+            stopStart();
+        }
+    </script>
+
+</body>
+</html>
